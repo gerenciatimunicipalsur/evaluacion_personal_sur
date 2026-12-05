@@ -1,165 +1,252 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Getme-Ryde 24/7 Taxi and Ride Dispatch Service in Las Vegas and surrounding areas. No cash, all credit and debit cards accepted.">
-  <title>Getme-Ryde | 24/7 Taxi/Ride Dispatch Service</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=1.0">
+  <title>Evaluación de Personal - San Salvador Sur</title>
+  <style>
+    :root {
+      --primary: #0f3460;
+      --accent: #00d2ff;
+      --bg: #f0f4f8;
+      --card: #ffffff;
+      --text: #1e293b;
+      --border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: var(--card);
+      width: 100%;
+      max-width: 600px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      border-top: 5px solid var(--accent);
+    }
+
+    .header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    form {
+      padding: 24px 20px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      background-color: #f8fafc;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.25);
+      background-color: #ffffff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 8px;
+    }
+
+    button:hover {
+      background: #164782;
+    }
+
+    button:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    #mensaje {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 600;
+      display: none;
+    }
+
+    .exito {
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .error {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 10px; }
+      .header h1 { font-size: 1.25rem; }
+      form { padding: 18px 14px; }
+    }
+  </style>
 </head>
 <body>
 
-  <!-- ENCABEZADO Y PORTADA -->
-  <section class="hero-banner">
-    <div class="container hero-wrapper">
+<div class="container">
+  <div class="header">
+    <h1>Evaluación de Personal</h1>
+    <p>San Salvador Sur</p>
+  </div>
 
-      <header class="top-header">
-        <a href="index.html" class="brand-logo" aria-label="Getme-Ryde Home">
-          <img src="img/logo.webp" alt="Getme-Ryde">
-        </a>
-
-        <div class="header-right">
-          <div class="contact-row">
-            <span>CONTACT US TODAY:</span>
-            <a href="tel:8773523591" class="btn-pill">877-352-3591</a>
-          </div>
-
-          <nav class="main-nav" aria-label="Primary Navigation">
-            <ul>
-              <li><a href="#about">ABOUT</a></li>
-              <li><a href="#why-us">WHY CHOOSE US?</a></li>
-              <li><a href="#contact">CONTACT US</a></li>
-            </ul>
-          </nav>
-        </div>
-      </header>
-
-      <div class="hero-content">
-        <h1>24/7 Taxi/Ride Dispatch Service</h1>
-        <p class="hero-subtitle">No Cash. All Credit/Debit Cards Accepted</p>
-        <a href="tel:8773523591" class="btn-pill">Call: 877-352-3591</a>
-      </div>
-
+  <form id="evalForm">
+    <div class="form-group">
+      <label for="evaluador">Nombre del Evaluador *</label>
+      <input type="text" id="evaluador" name="evaluador" required placeholder="Ej. Juan Pérez">
     </div>
-  </section>
 
-  <!-- CONTENIDO PRINCIPAL -->
-  <main>
-
-    <!-- SECCIÓN 1: ABOUT OUR COMPANY -->
-    <section id="about" class="about-section">
-      <div class="container">
-        <span class="section-eyebrow">ABOUT OUR COMPANY</span>
-        <h2>GETME-RYDE</h2>
-
-        <div class="services-grid">
-          <div class="service-box">
-            <img src="img/icon-taxi.webp" alt="Taxi Services" width="220" height="130">
-            <h3>TAXI SERVICES</h3>
-          </div>
-
-          <div class="service-box">
-            <img src="img/icon-cab.webp" alt="Cab Services" width="220" height="130">
-            <h3>CAB SERVICES</h3>
-          </div>
-
-          <div class="service-box">
-            <img src="img/icon-airport.webp" alt="Airport Taxi" width="220" height="130">
-            <h3>AIRPORT TAXI</h3>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECCIÓN 2: LLAMADA A LA ACCIÓN -->
-    <section class="blue-cta-bar" aria-label="Call to Action">
-      <div class="container">
-        <a href="tel:8773523591" class="btn-pill">Call 877-352-3591</a>
-      </div>
-    </section>
-
-    <!-- SECCIÓN 3: OUR SERVICES Y ZONAS DE COBERTURA -->
-    <section class="coverage-section">
-      <div class="container">
-        <span class="section-eyebrow text-yellow">WHY CHOOSE US</span>
-        <h2>OUR SERVICES</h2>
-        <p class="coverage-lead">24/7 Taxi/Ride Dispatch Service in Las Vegas and surrounding areas</p>
-        <p class="coverage-payments">All Credit/Debit Cards Accepted &bull; No Cash Payments</p>
-
-        <div class="areas-box">
-          <h3>Serving:</h3>
-          <ul>
-            <li>Las Vegas</li>
-            <li>North Las Vegas</li>
-            <li>Winchester</li>
-            <li>Paradise</li>
-            <li>Whitney</li>
-            <li>Henderson</li>
-            <li>Summerlin South</li>
-            <li>Nellis AFB</li>
-            <li>and more</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECCIÓN 4: WHY CHOOSE GETME RYDE -->
-    <section id="why-us" class="why-us-section">
-      <div class="container">
-        <h2>WHY CHOOSE GETME RYDE</h2>
-
-        <div class="why-us-layout">
-          <div class="value-blocks">
-            <article class="value-item">
-              <h3>Find the Best Ride Solution</h3>
-              <p>Need a fast, reliable ride? Skip the unpredictable pricing of rideshare apps and book with a professional cab service instead. We proudly serve riders throughout Las Vegas with a dependable fleet ready when you call.</p>
-              <p>Searching for a “taxi near me”? Getme-Ryde is available around the clock, so you’re never left stranded. Book in seconds and experience reliable transportation that’s always close by.</p>
-            </article>
-
-            <article class="value-item">
-              <h3>Affordable, Reliable Transportation</h3>
-              <p>Enjoy dependable transportation at a fair price without the unexpected surge pricing associated with rideshare apps. What you’re quoted is what you pay.</p>
-              <p>Whether you need a taxi service for a quick errand or a trusted cab service for your daily commute, our well-maintained fleet and professional drivers have you covered. Simply call to arrange your ride at any hour of the day.</p>
-            </article>
-
-            <article class="value-item">
-              <h3>Airport Transfers, Day or Night</h3>
-              <p>Never worry about missing a flight again. Our airport taxi service provides reliable transportation to and from major travel hubs, with upfront pricing and timely pickups.</p>
-              <p>Whether you need an airport taxi for an early flight, late arrival, last-minute trip, or scheduled pickup, we’re available 24/7. Book ahead or request a ride immediately and travel with confidence and peace of mind.</p>
-            </article>
-          </div>
-
-          <div class="why-us-media">
-            <img src="img/why-us.webp" alt="Getme-Ryde Airport and Ride Service" loading="lazy">
-            <div class="why-us-cta">
-              <a href="tel:8773523591" class="btn-pill btn-pill--dark">Call: 877-352-3591</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- PIE DE PÁGINA -->
-  <footer id="contact" class="site-footer">
-    <div class="container">
-      <div class="footer-info">
-        <span><strong>Getme-Ryde</strong></span>
-        <span>Phone: <a href="tel:8773523591">877-352-3591</a></span>
-        <span>Email: <a href="mailto:admin@getme-ryde.com">admin@getme-ryde.com</a></span>
-        <span>Address: Las Vegas, Nevada</span>
-        <span>Hours: 24/7</span>
-      </div>
-
-      <div class="footer-copy">
-        <p>&copy; Copyright 2026 Getme-Ryde. All Rights Reserved.</p>
-      </div>
+    <div class="form-group">
+      <label for="evaluado">Nombre del Colaborador Evaluado *</label>
+      <input type="text" id="evaluado" name="evaluado" required placeholder="Ej. María López">
     </div>
-  </footer>
+
+    <div class="form-group">
+      <label for="distrito">Distrito / Área *</label>
+      <select id="distrito" name="distrito" required>
+        <option value="">Seleccione una opción...</option>
+        <option value="San Marcos">San Marcos</option>
+        <option value="Santo Tomás">Santo Tomás</option>
+        <option value="Santiago Texacuangos">Santiago Texacuangos</option>
+        <option value="Panchimalco">Panchimalco</option>
+        <option value="Rosario de Mora">Rosario de Mora</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="puntualidad">Puntualidad y Asistencia (1 al 5) *</label>
+      <select id="puntualidad" name="puntualidad" required>
+        <option value="">Califique...</option>
+        <option value="5">5 - Excelente</option>
+        <option value="4">4 - Muy Bueno</option>
+        <option value="3">3 - Bueno</option>
+        <option value="2">2 - Regular</option>
+        <option value="1">1 - Deficiente</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="desempeno">Desempeño y Cumplimiento (1 al 5) *</label>
+      <select id="desempeno" name="desempeno" required>
+        <option value="">Califique...</option>
+        <option value="5">5 - Excelente</option>
+        <option value="4">4 - Muy Bueno</option>
+        <option value="3">3 - Bueno</option>
+        <option value="2">2 - Regular</option>
+        <option value="1">1 - Deficiente</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="observaciones">Observaciones</label>
+      <textarea id="observaciones" name="observaciones" placeholder="Comentarios adicionales..."></textarea>
+    </div>
+
+    <button type="submit" id="btnEnviar">Enviar Evaluación</button>
+    <div id="mensaje"></div>
+  </form>
+</div>
+
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxt7YhCLn5rdr7dlJdHKVoyHNni_IeQYxb9buetQY4tETKHnFPY1rYk9V7atgejIHMO/exec";
+  const form = document.getElementById("evalForm");
+  const btn = document.getElementById("btnEnviar");
+  const msg = document.getElementById("mensaje");
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    btn.disabled = true;
+    btn.textContent = "Enviando...";
+    msg.style.display = "none";
+
+    const formData = new FormData(form);
+
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      body: formData,
+      mode: "no-cors"
+    })
+    .then(() => {
+      msg.textContent = "¡Evaluación registrada correctamente!";
+      msg.className = "exito";
+      msg.style.display = "block";
+      form.reset();
+    })
+    .catch(error => {
+      msg.textContent = "Error al enviar. Verifica tu conexión e intenta de nuevo.";
+      msg.className = "error";
+      msg.style.display = "block";
+    })
+    .finally(() => {
+      btn.disabled = false;
+      btn.textContent = "Enviar Evaluación";
+    });
+  });
+</script>
 
 </body>
 </html>
