@@ -1,309 +1,41 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Evaluación de Personal - San Salvador Sur</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Evaluación Periódica del Desempeño Laboral</title>
   <style>
-    :root {
-      --primary: #0f3460;
-      --primary-hover: #164782;
-      --accent: #00e5ff;
-      --bg: #eef2f6;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #cbd5e1;
-      --success-bg: #dcfce7;
-      --success-text: #166534;
-      --success-border: #86efac;
-      --error-bg: #fee2e2;
-      --error-text: #991b1b;
-      --error-border: #fca5a5;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
     }
 
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 20px 14px;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      line-height: 1.45;
-    }
-
-    .container {
+    html, body {
       width: 100%;
-      max-width: 600px;
-      background: var(--card);
-      border-radius: 14px;
-      box-shadow: 0 10px 25px rgba(15, 52, 96, 0.1);
+      height: 100%;
       overflow: hidden;
-      border-top: 5px solid var(--accent);
-    }
-
-    .header {
-      background: var(--primary);
-      color: #ffffff;
-      padding: 24px 20px;
-      text-align: center;
-    }
-
-    .header h1 {
-      font-size: 1.45rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      margin-bottom: 4px;
-    }
-
-    .header p {
-      font-size: 0.92rem;
-      color: #cbd5e1;
-    }
-
-    form {
-      padding: 24px 20px;
-    }
-
-    .form-group {
-      margin-bottom: 18px;
-    }
-
-    label {
-      display: block;
-      font-weight: 600;
-      font-size: 0.94rem;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-
-    .required {
-      color: #dc2626;
-    }
-
-    input,
-    select,
-    textarea {
-      width: 100%;
-      padding: 12px 14px;
-      font-size: 1rem;
-      color: var(--text);
-      background-color: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-    }
-
-    input::placeholder,
-    textarea::placeholder {
-      color: var(--muted);
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      outline: none;
       background-color: #ffffff;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.28);
     }
 
-    textarea {
-      min-height: 96px;
-      resize: vertical;
-    }
-
-    button[type="submit"] {
-      width: 100%;
-      padding: 14px 18px;
-      font-size: 1.02rem;
-      font-weight: 600;
-      color: #ffffff;
-      background-color: var(--primary);
+    .app-frame {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
       border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.05s ease;
-      margin-top: 6px;
-    }
-
-    button[type="submit"]:hover:not(:disabled) {
-      background-color: var(--primary-hover);
-    }
-
-    button[type="submit"]:active:not(:disabled) {
-      transform: scale(0.995);
-    }
-
-    button[type="submit"]:disabled {
-      background-color: #94a3b8;
-      cursor: not-allowed;
-    }
-
-    #mensaje {
-      display: none;
-      margin-top: 16px;
-      padding: 12px 14px;
-      border-radius: 8px;
-      font-size: 0.94rem;
-      font-weight: 600;
-      text-align: center;
-    }
-
-    #mensaje.exito {
-      display: block;
-      background-color: var(--success-bg);
-      color: var(--success-text);
-      border: 1px solid var(--success-border);
-    }
-
-    #mensaje.error {
-      display: block;
-      background-color: var(--error-bg);
-      color: var(--error-text);
-      border: 1px solid var(--error-border);
-    }
-
-    @media (max-width: 480px) {
-      body {
-        padding: 10px;
-      }
-
-      .header {
-        padding: 20px 16px;
-      }
-
-      .header h1 {
-        font-size: 1.25rem;
-      }
-
-      form {
-        padding: 18px 14px;
-      }
-
-      input,
-      select,
-      textarea,
-      button[type="submit"] {
-        font-size: 16px; /* Evita zoom automático molesto en iOS */
-      }
+      margin: 0;
+      padding: 0;
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <header class="header">
-      <h1>Evaluación de Personal</h1>
-      <p>San Salvador Sur</p>
-    </header>
-
-    <form id="evalForm" novalidate>
-      <div class="form-group">
-        <label for="evaluador">Nombre del Evaluador <span class="required">*</span></label>
-        <input type="text" id="evaluador" name="evaluador" required placeholder="Ej. Juan Pérez">
-      </div>
-
-      <div class="form-group">
-        <label for="evaluado">Nombre del Colaborador Evaluado <span class="required">*</span></label>
-        <input type="text" id="evaluado" name="evaluado" required placeholder="Ej. María López">
-      </div>
-
-      <div class="form-group">
-        <label for="distrito">Distrito / Área <span class="required">*</span></label>
-        <select id="distrito" name="distrito" required>
-          <option value="">Seleccione una opción...</option>
-          <option value="San Marcos">San Marcos</option>
-          <option value="Santo Tomás">Santo Tomás</option>
-          <option value="Santiago Texacuangos">Santiago Texacuangos</option>
-          <option value="Panchimalco">Panchimalco</option>
-          <option value="Rosario de Mora">Rosario de Mora</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label for="puntualidad">Puntualidad y Asistencia (1 al 5) <span class="required">*</span></label>
-        <select id="puntualidad" name="puntualidad" required>
-          <option value="">Califique...</option>
-          <option value="5">5 - Excelente</option>
-          <option value="4">4 - Muy Bueno</option>
-          <option value="3">3 - Bueno</option>
-          <option value="2">2 - Regular</option>
-          <option value="1">1 - Deficiente</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label for="desempeno">Desempeño y Cumplimiento (1 al 5) <span class="required">*</span></label>
-        <select id="desempeno" name="desempeno" required>
-          <option value="">Califique...</option>
-          <option value="5">5 - Excelente</option>
-          <option value="4">4 - Muy Bueno</option>
-          <option value="3">3 - Bueno</option>
-          <option value="2">2 - Regular</option>
-          <option value="1">1 - Deficiente</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label for="observaciones">Observaciones</label>
-        <textarea id="observaciones" name="observaciones" placeholder="Comentarios adicionales..."></textarea>
-      </div>
-
-      <button type="submit" id="btnEnviar">Enviar Evaluación</button>
-      <div id="mensaje" role="status" aria-live="polite"></div>
-    </form>
-  </main>
-
-  <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxt7YhCLn5rdr7dlJdHKVoyHNni_IeQYxb9buetQY4tETKHnFPY1rYk9V7atgejIHMO/exec";
-    const form = document.getElementById("evalForm");
-    const btnEnviar = document.getElementById("btnEnviar");
-    const mensaje = document.getElementById("mensaje");
-
-    function mostrarMensaje(texto, tipo) {
-      mensaje.textContent = texto;
-      mensaje.className = tipo;
-    }
-
-    form.addEventListener("submit", async function (e) {
-      e.preventDefault();
-
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-      }
-
-      btnEnviar.disabled = true;
-      btnEnviar.textContent = "Enviando...";
-      mensaje.className = "";
-      mensaje.textContent = "";
-
-      const formData = new FormData(form);
-
-      try {
-        await fetch(SCRIPT_URL, {
-          method: "POST",
-          body: formData,
-          mode: "no-cors"
-        });
-
-        mostrarMensaje("¡Evaluación enviada correctamente!", "exito");
-        form.reset();
-      } catch (err) {
-        mostrarMensaje("No se pudo enviar la evaluación. Revisa tu conexión e inténtalo de nuevo.", "error");
-      } finally {
-        btnEnviar.disabled = false;
-        btnEnviar.textContent = "Enviar Evaluación";
-      }
-    });
-  </script>
+  <iframe
+    class="app-frame"
+    src="https://script.google.com/macros/s/AKfycbxt7YhCLn5rdr7dlJdHKVoyHNni_IeQYxb9buetQY4tETKHnFPY1rYk9V7atgejIHMO/exec"
+    title="Evaluación Periódica del Desempeño Laboral"
+    allow="clipboard-write; fullscreen"
+    loading="eager"
+  ></iframe>
 </body>
 </html>
