@@ -7,36 +7,45 @@
   <style>
     :root {
       --primary: #0f3460;
-      --accent: #00d2ff;
-      --bg: #f0f4f8;
+      --primary-hover: #164782;
+      --accent: #00e5ff;
+      --bg: #eef2f6;
       --card: #ffffff;
       --text: #1e293b;
+      --muted: #64748b;
       --border: #cbd5e1;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --success-border: #86efac;
+      --error-bg: #fee2e2;
+      --error-text: #991b1b;
+      --error-border: #fca5a5;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
     }
 
     body {
       background-color: var(--bg);
       color: var(--text);
-      padding: 16px;
+      min-height: 100vh;
+      padding: 20px 14px;
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      min-height: 100vh;
+      line-height: 1.45;
     }
 
     .container {
-      background: var(--card);
       width: 100%;
       max-width: 600px;
-      border-radius: 12px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      background: var(--card);
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(15, 52, 96, 0.1);
       overflow: hidden;
       border-top: 5px solid var(--accent);
     }
@@ -49,12 +58,14 @@
     }
 
     .header h1 {
-      font-size: 1.4rem;
-      margin-bottom: 6px;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
     }
 
     .header p {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: #cbd5e1;
     }
 
@@ -69,184 +80,230 @@
     label {
       display: block;
       font-weight: 600;
+      font-size: 0.94rem;
       margin-bottom: 6px;
-      font-size: 0.95rem;
+      color: var(--text);
     }
 
-    input, select, textarea {
+    .required {
+      color: #dc2626;
+    }
+
+    input,
+    select,
+    textarea {
       width: 100%;
-      padding: 12px;
+      padding: 12px 14px;
+      font-size: 1rem;
+      color: var(--text);
+      background-color: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 1rem;
-      background-color: #f8fafc;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
     }
 
-    input:focus, select:focus, textarea:focus {
+    input::placeholder,
+    textarea::placeholder {
+      color: var(--muted);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
       outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.25);
       background-color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.28);
     }
 
     textarea {
+      min-height: 96px;
       resize: vertical;
-      min-height: 90px;
     }
 
-    button {
+    button[type="submit"] {
       width: 100%;
-      padding: 14px;
-      background: var(--primary);
+      padding: 14px 18px;
+      font-size: 1.02rem;
+      font-weight: 600;
       color: #ffffff;
+      background-color: var(--primary);
       border: none;
       border-radius: 8px;
-      font-size: 1.05rem;
-      font-weight: 600;
       cursor: pointer;
-      transition: background 0.2s;
-      margin-top: 8px;
+      transition: background-color 0.2s ease, transform 0.05s ease;
+      margin-top: 6px;
     }
 
-    button:hover {
-      background: #164782;
+    button[type="submit"]:hover:not(:disabled) {
+      background-color: var(--primary-hover);
     }
 
-    button:disabled {
-      background: #94a3b8;
+    button[type="submit"]:active:not(:disabled) {
+      transform: scale(0.995);
+    }
+
+    button[type="submit"]:disabled {
+      background-color: #94a3b8;
       cursor: not-allowed;
     }
 
     #mensaje {
-      margin-top: 16px;
-      padding: 12px;
-      border-radius: 8px;
-      text-align: center;
-      font-weight: 600;
       display: none;
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-align: center;
     }
 
-    .exito {
-      background-color: #dcfce7;
-      color: #166534;
-      border: 1px solid #86efac;
+    #mensaje.exito {
+      display: block;
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
     }
 
-    .error {
-      background-color: #fee2e2;
-      color: #991b1b;
-      border: 1px solid #fca5a5;
+    #mensaje.error {
+      display: block;
+      background-color: var(--error-bg);
+      color: var(--error-text);
+      border: 1px solid var(--error-border);
     }
 
     @media (max-width: 480px) {
-      body { padding: 10px; }
-      .header h1 { font-size: 1.25rem; }
-      form { padding: 18px 14px; }
+      body {
+        padding: 10px;
+      }
+
+      .header {
+        padding: 20px 16px;
+      }
+
+      .header h1 {
+        font-size: 1.25rem;
+      }
+
+      form {
+        padding: 18px 14px;
+      }
+
+      input,
+      select,
+      textarea,
+      button[type="submit"] {
+        font-size: 16px; /* Evita zoom automático molesto en iOS */
+      }
     }
   </style>
 </head>
 <body>
+  <main class="container">
+    <header class="header">
+      <h1>Evaluación de Personal</h1>
+      <p>San Salvador Sur</p>
+    </header>
 
-<div class="container">
-  <div class="header">
-    <h1>Evaluación de Personal</h1>
-    <p>San Salvador Sur</p>
-  </div>
+    <form id="evalForm" novalidate>
+      <div class="form-group">
+        <label for="evaluador">Nombre del Evaluador <span class="required">*</span></label>
+        <input type="text" id="evaluador" name="evaluador" required placeholder="Ej. Juan Pérez">
+      </div>
 
-  <form id="evalForm">
-    <div class="form-group">
-      <label for="evaluador">Nombre del Evaluador *</label>
-      <input type="text" id="evaluador" name="evaluador" required placeholder="Ej. Juan Pérez">
-    </div>
+      <div class="form-group">
+        <label for="evaluado">Nombre del Colaborador Evaluado <span class="required">*</span></label>
+        <input type="text" id="evaluado" name="evaluado" required placeholder="Ej. María López">
+      </div>
 
-    <div class="form-group">
-      <label for="evaluado">Nombre del Colaborador Evaluado *</label>
-      <input type="text" id="evaluado" name="evaluado" required placeholder="Ej. María López">
-    </div>
+      <div class="form-group">
+        <label for="distrito">Distrito / Área <span class="required">*</span></label>
+        <select id="distrito" name="distrito" required>
+          <option value="">Seleccione una opción...</option>
+          <option value="San Marcos">San Marcos</option>
+          <option value="Santo Tomás">Santo Tomás</option>
+          <option value="Santiago Texacuangos">Santiago Texacuangos</option>
+          <option value="Panchimalco">Panchimalco</option>
+          <option value="Rosario de Mora">Rosario de Mora</option>
+        </select>
+      </div>
 
-    <div class="form-group">
-      <label for="distrito">Distrito / Área *</label>
-      <select id="distrito" name="distrito" required>
-        <option value="">Seleccione una opción...</option>
-        <option value="San Marcos">San Marcos</option>
-        <option value="Santo Tomás">Santo Tomás</option>
-        <option value="Santiago Texacuangos">Santiago Texacuangos</option>
-        <option value="Panchimalco">Panchimalco</option>
-        <option value="Rosario de Mora">Rosario de Mora</option>
-      </select>
-    </div>
+      <div class="form-group">
+        <label for="puntualidad">Puntualidad y Asistencia (1 al 5) <span class="required">*</span></label>
+        <select id="puntualidad" name="puntualidad" required>
+          <option value="">Califique...</option>
+          <option value="5">5 - Excelente</option>
+          <option value="4">4 - Muy Bueno</option>
+          <option value="3">3 - Bueno</option>
+          <option value="2">2 - Regular</option>
+          <option value="1">1 - Deficiente</option>
+        </select>
+      </div>
 
-    <div class="form-group">
-      <label for="puntualidad">Puntualidad y Asistencia (1 al 5) *</label>
-      <select id="puntualidad" name="puntualidad" required>
-        <option value="">Califique...</option>
-        <option value="5">5 - Excelente</option>
-        <option value="4">4 - Muy Bueno</option>
-        <option value="3">3 - Bueno</option>
-        <option value="2">2 - Regular</option>
-        <option value="1">1 - Deficiente</option>
-      </select>
-    </div>
+      <div class="form-group">
+        <label for="desempeno">Desempeño y Cumplimiento (1 al 5) <span class="required">*</span></label>
+        <select id="desempeno" name="desempeno" required>
+          <option value="">Califique...</option>
+          <option value="5">5 - Excelente</option>
+          <option value="4">4 - Muy Bueno</option>
+          <option value="3">3 - Bueno</option>
+          <option value="2">2 - Regular</option>
+          <option value="1">1 - Deficiente</option>
+        </select>
+      </div>
 
-    <div class="form-group">
-      <label for="desempeno">Desempeño y Cumplimiento (1 al 5) *</label>
-      <select id="desempeno" name="desempeno" required>
-        <option value="">Califique...</option>
-        <option value="5">5 - Excelente</option>
-        <option value="4">4 - Muy Bueno</option>
-        <option value="3">3 - Bueno</option>
-        <option value="2">2 - Regular</option>
-        <option value="1">1 - Deficiente</option>
-      </select>
-    </div>
+      <div class="form-group">
+        <label for="observaciones">Observaciones</label>
+        <textarea id="observaciones" name="observaciones" placeholder="Comentarios adicionales..."></textarea>
+      </div>
 
-    <div class="form-group">
-      <label for="observaciones">Observaciones</label>
-      <textarea id="observaciones" name="observaciones" placeholder="Comentarios adicionales..."></textarea>
-    </div>
+      <button type="submit" id="btnEnviar">Enviar Evaluación</button>
+      <div id="mensaje" role="status" aria-live="polite"></div>
+    </form>
+  </main>
 
-    <button type="submit" id="btnEnviar">Enviar Evaluación</button>
-    <div id="mensaje"></div>
-  </form>
-</div>
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxt7YhCLn5rdr7dlJdHKVoyHNni_IeQYxb9buetQY4tETKHnFPY1rYk9V7atgejIHMO/exec";
+    const form = document.getElementById("evalForm");
+    const btnEnviar = document.getElementById("btnEnviar");
+    const mensaje = document.getElementById("mensaje");
 
-<script>
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxt7YhCLn5rdr7dlJdHKVoyHNni_IeQYxb9buetQY4tETKHnFPY1rYk9V7atgejIHMO/exec";
-  const form = document.getElementById("evalForm");
-  const btn = document.getElementById("btnEnviar");
-  const msg = document.getElementById("mensaje");
+    function mostrarMensaje(texto, tipo) {
+      mensaje.textContent = texto;
+      mensaje.className = tipo;
+    }
 
-  form.addEventListener("submit", function(e) {
-    e.preventDefault();
-    btn.disabled = true;
-    btn.textContent = "Enviando...";
-    msg.style.display = "none";
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
 
-    const formData = new FormData(form);
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
 
-    fetch(SCRIPT_URL, {
-      method: "POST",
-      body: formData,
-      mode: "no-cors"
-    })
-    .then(() => {
-      msg.textContent = "¡Evaluación registrada correctamente!";
-      msg.className = "exito";
-      msg.style.display = "block";
-      form.reset();
-    })
-    .catch(error => {
-      msg.textContent = "Error al enviar. Verifica tu conexión e intenta de nuevo.";
-      msg.className = "error";
-      msg.style.display = "block";
-    })
-    .finally(() => {
-      btn.disabled = false;
-      btn.textContent = "Enviar Evaluación";
+      btnEnviar.disabled = true;
+      btnEnviar.textContent = "Enviando...";
+      mensaje.className = "";
+      mensaje.textContent = "";
+
+      const formData = new FormData(form);
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: formData,
+          mode: "no-cors"
+        });
+
+        mostrarMensaje("¡Evaluación enviada correctamente!", "exito");
+        form.reset();
+      } catch (err) {
+        mostrarMensaje("No se pudo enviar la evaluación. Revisa tu conexión e inténtalo de nuevo.", "error");
+      } finally {
+        btnEnviar.disabled = false;
+        btnEnviar.textContent = "Enviar Evaluación";
+      }
     });
-  });
-</script>
-
+  </script>
 </body>
 </html>
